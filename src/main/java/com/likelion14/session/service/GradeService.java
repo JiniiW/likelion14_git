@@ -4,6 +4,7 @@ import com.likelion14.session.dto.GradeRequestDto;
 import com.likelion14.session.dto.GradeResponseDto;
 import com.likelion14.session.entity.Grade;
 import com.likelion14.session.entity.Student;
+import com.likelion14.session.exception.StudentNotFoundException;
 import com.likelion14.session.repository.GradeRepository;
 import com.likelion14.session.repository.StudentRepository;
 import lombok.RequiredArgsConstructor;
@@ -20,7 +21,7 @@ public class GradeService {
     public void uploadStudentGrade(String studentNumber, List<GradeRequestDto> gradeRequestDtoList){
 
         // 학생정보 받아오기
-        Student student = studentRepository.findByStudentNumber(studentNumber).orElseThrow(() -> new IllegalArgumentException("해당 학생이 존재하지 않습니다."));
+        Student student = studentRepository.findByStudentNumber(studentNumber).orElseThrow(StudentNotFoundException::new);
 
         // 넣을 성적 정보 받아오기
         List<Grade> gradeList = gradeRequestDtoList.stream()
@@ -39,7 +40,7 @@ public class GradeService {
     public List<GradeResponseDto> getStudentGrade(String studentNumber) {
 
         //학생정보 받아오기
-        Student student = studentRepository.findByStudentNumber(studentNumber).orElseThrow(() -> new IllegalArgumentException("해당 학생이 존재하지 않습니다."));
+        Student student = studentRepository.findByStudentNumber(studentNumber).orElseThrow(StudentNotFoundException::new);
 
         //학생에 해당하는 성적정보를 모두 가져오기
         List<Grade> gradeList = gradeRepository.findAllByStudent(student);
